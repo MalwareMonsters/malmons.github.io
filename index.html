@@ -82,10 +82,8 @@
     }
 
     .site-nav {
-      position: fixed;
+      position: sticky;
       top: 0;
-      left: 0;
-      width: 100%;
       z-index: 1000;
       display: flex;
       justify-content: center;
@@ -128,7 +126,7 @@
 
     .main-container {
       text-align: center;
-      padding: 96px 20px 40px;
+      padding: 32px 20px 40px;
       max-width: 1400px;
       margin: 0 auto;
     }
@@ -170,16 +168,105 @@
       transform: scale(1.15);
     }
 
-    .kickstarter-wrapper {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      margin: 20px 0 10px;
+    .ks-banner {
+      display: block;
+      padding: 10px 16px;
+      background-color: #05ce78;
+      color: #000;
+      text-align: center;
+      text-decoration: none;
+      font-size: clamp(14px, 2.2vw, 17px);
+      line-height: 1.4;
+      transition: background-color 0.15s ease-in-out;
     }
 
-    .kickstarter-wrapper iframe {
-      width: min(100%, 220px);
-      max-width: 220px;
+    .ks-banner:hover,
+    .ks-banner:focus-visible {
+      background-color: #3ee59a;
+      text-decoration: underline;
+    }
+
+    .ks-banner:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: -4px;
+    }
+
+    .ks-banner i {
+      margin-right: 6px;
+    }
+
+    .video-btn {
+      display: inline-block;
+      margin-left: 0.35em;
+      color: #ff3b3b;
+      font-size: 1.05em;
+      line-height: 1;
+      vertical-align: -0.08em;
+      text-decoration: none;
+      transition: transform 0.15s ease-in-out, color 0.15s ease-in-out;
+    }
+
+    .video-btn:hover,
+    .video-btn:focus-visible {
+      color: #fff;
+      transform: scale(1.2);
+    }
+
+    .video-btn:focus-visible {
+      outline: 2px solid #1a73e8;
+      outline-offset: 2px;
+    }
+
+    .video-dialog {
+      width: min(960px, 94vw);
+      max-width: none;
+      padding: 0;
+      border: 2px solid #fff;
+      background: #000;
+      color: #fff;
+    }
+
+    .video-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.85);
+    }
+
+    .video-dialog-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 8px 8px 14px;
+      border-bottom: 2px solid #fff;
+      font-family: 'Terminal', monospace;
+      font-size: clamp(14px, 2.2vw, 17px);
+    }
+
+    .video-dialog-close {
+      flex: none;
+      padding: 4px 12px;
+      background: #000;
+      color: #fff;
+      border: 2px solid #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .video-dialog-close:hover,
+    .video-dialog-close:focus-visible {
+      background: #fff;
+      color: #000;
+    }
+
+    .video-frame {
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .video-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     .gallery {
@@ -272,13 +359,13 @@
     }
 
     @media (max-width: 720px) {
-      .main-container { padding-top: 92px; }
+      .main-container { padding-top: 28px; }
       .gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
     }
 
     @media (max-width: 560px) {
       .site-nav { gap: 8px 10px; padding: 9px 10px; }
-      .main-container { padding-top: 90px; padding-left: 14px; padding-right: 14px; }
+      .main-container { padding-top: 24px; padding-left: 14px; padding-right: 14px; }
       .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
       .malmon-name { font-size: 13px; }
     }
@@ -300,6 +387,10 @@
 </head>
 <body>
 
+  <a class="ks-banner" href="https://www.kickstarter.com/projects/lambdamamba/malmons-lab-a-gamified-malware-analysis-training-platform" target="_blank" rel="noopener">
+    <i class="fab fa-kickstarter-k" aria-hidden="true"></i>Malmons Lab is live on Kickstarter! Back the project &rarr;
+  </a>
+
   <nav class="site-nav" aria-label="Malmons sites">
     <a href="https://lab.malmons.world/" target="_blank" rel="noopener">Malmons Lab</a>
     <a href="https://shop.malmons.world/" target="_blank" rel="noopener">Malmons Shop</a>
@@ -310,35 +401,31 @@
   <div class="main-container">
     <h1 class="logo-h1"><img src="./malmonslogo.png" alt="Malmons — Malware Monsters by Lena Yu (LambdaMamba)" class="logo"></h1>
 
-    <h2>Malmons Lab: A Gamified Malware Analysis Training Platform Kickstarter is now live!</h2>
-
-    <iframe src="https://www.kickstarter.com/projects/lambdamamba/malmons-lab-a-gamified-malware-analysis-training-platform/widget/card.html?v=2" width="220" height="420" frameborder="0" scrolling="no"></iframe>
-
     <h2 class="gen-title">Generation 1 Malmons</h2>
     <div class="gallery">
       <div class="malmon-card"><img src="/gaboongrabber/anime.gif" loading="lazy" decoding="async" class="square-img" alt="GaboonGrabber"><div class="malmon-name">GaboonGrabber</div><div class="lenaean"><span class="lenaean-name">Wintrojania Droppor Multistageium (Global 2023)</span></div></div>
-      <div class="malmon-card"><img src="/raspberry_robin/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Raspberry Robin"><div class="malmon-name">Raspberry Robin</div><div class="lenaean"><span class="lenaean-name">Wintrojania Loador Qnapium (Europe 2019)</span></div></div>
+      <div class="malmon-card"><img src="/raspberry_robin/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Raspberry Robin"><div class="malmon-name">Raspberry Robin<a class="video-btn" href="https://www.youtube.com/watch?v=SXtPgAs_U6A" target="_blank" rel="noopener" data-video="SXtPgAs_U6A" data-title="The Raspberry Robin Malmons" aria-haspopup="dialog" aria-label="Watch the Raspberry Robin Malmons video" title="Watch the Raspberry Robin Malmons video"><i class="fab fa-youtube" aria-hidden="true"></i></a></div><div class="lenaean"><span class="lenaean-name">Wintrojania Loador Qnapium (Europe 2019)</span></div></div>
       <div class="malmon-card"><img src="/noodle_rat/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Noodle RAT"><div class="malmon-name">Noodle RAT</div><div class="lenaean"><span class="lenaean-name">Multrojania Controllor Noodleius (Asia 2024)</span></div></div>
       <div class="malmon-card"><img src="/litterdrifter/anime.gif" loading="lazy" decoding="async" class="square-img" alt="LitterDrifter"><div class="malmon-name">LitterDrifter</div><div class="lenaean"><span class="lenaean-name">Winwormia Loador Trashius (Europe 2023)</span></div></div>
-      <div class="malmon-card"><img src="/gh0st_rat/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Gh0st RAT"><div class="malmon-name">Gh0st RAT</div><div class="lenaean"><span class="lenaean-name">Wintrojania Controllor Gh0stius (Asia 2008)</span></div></div>
-      <div class="malmon-card"><img src="/stuxnet/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Stuxnet"><div class="malmon-name">Stuxnet</div><div class="lenaean"><span class="lenaean-name">Winwormia Destroyor Centrifugium (Iran 2010)</span></div></div>
+      <div class="malmon-card"><img src="/gh0st_rat/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Gh0st RAT"><div class="malmon-name">Gh0st RAT<a class="video-btn" href="https://www.youtube.com/watch?v=PiBTg2wiLq0" target="_blank" rel="noopener" data-video="PiBTg2wiLq0" data-title="The Gh0st RAT Malmons" aria-haspopup="dialog" aria-label="Watch the Gh0st RAT Malmons video" title="Watch the Gh0st RAT Malmons video"><i class="fab fa-youtube" aria-hidden="true"></i></a></div><div class="lenaean"><span class="lenaean-name">Wintrojania Controllor Gh0stius (Asia 2008)</span></div></div>
+      <div class="malmon-card"><img src="/stuxnet/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Stuxnet"><div class="malmon-name">Stuxnet<a class="video-btn" href="https://www.youtube.com/watch?v=oJ1axILEYt0" target="_blank" rel="noopener" data-video="oJ1axILEYt0" data-title="The Stuxnet Malmons" aria-haspopup="dialog" aria-label="Watch the Stuxnet Malmons video" title="Watch the Stuxnet Malmons video"><i class="fab fa-youtube" aria-hidden="true"></i></a></div><div class="lenaean"><span class="lenaean-name">Winwormia Destroyor Centrifugium (Iran 2010)</span></div></div>
       <div class="malmon-card"><img src="/fakebat/anime.gif" loading="lazy" decoding="async" class="square-img" alt="FakeBat"><div class="malmon-name">FakeBat</div><div class="lenaean"><span class="lenaean-name">Wintrojania Loador Msixium (Global 2023)</span></div></div>
       <div class="malmon-card"><img src="/poisonivy/anime.gif" loading="lazy" decoding="async" class="square-img" alt="PoisonIvy"><div class="malmon-name">PoisonIvy</div><div class="lenaean"><span class="lenaean-name">Wintrojania Controllor Camellium (Global 2005)</span></div></div>
 
       <div class="malmon-card"><img src="/wannacry/anime.gif" loading="lazy" decoding="async" class="square-img" alt="WannaCry"><div class="malmon-name">WannaCry</div><div class="lenaean"><span class="lenaean-name">Winwormia Cryptor Eternalblueium (Global 2017)</span></div></div>
-      <div class="malmon-card"><img src="/slammer/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Slammer"><div class="malmon-name">Slammer</div><div class="lenaean"><span class="lenaean-name">Winwormia Denior Sequelium (Global 2003)</span></div></div>
+      <div class="malmon-card"><img src="/slammer/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Slammer"><div class="malmon-name">Slammer<a class="video-btn" href="https://www.youtube.com/watch?v=HqaJOJaTkvo" target="_blank" rel="noopener" data-video="HqaJOJaTkvo" data-title="The Slammer Malmons" aria-haspopup="dialog" aria-label="Watch the Slammer Malmons video" title="Watch the Slammer Malmons video"><i class="fab fa-youtube" aria-hidden="true"></i></a></div><div class="lenaean"><span class="lenaean-name">Winwormia Denior Sequelium (Global 2003)</span></div></div>
       <div class="malmon-card"><img src="/petya/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Petya"><div class="malmon-name">Petya</div><div class="lenaean"><span class="lenaean-name">Wintrojania Cryptor Masterbootium (Global 2016)</span></div></div>
       <div class="malmon-card"><img src="/notpetya/anime.gif" loading="lazy" decoding="async" class="square-img" alt="NotPetya"><div class="malmon-name">NotPetya</div><div class="lenaean"><span class="lenaean-name">Winwormia Wipor Masterbootium (Ukraine 2017)</span></div></div>
-      <div class="malmon-card"><img src="/iloveyou/anime.gif" loading="lazy" decoding="async" class="square-img" alt="ILOVEYOU"><div class="malmon-name">ILOVEYOU</div><div class="lenaean"><span class="lenaean-name">Winwormia Infector Loveletterius (Global 2000)</span></div></div>
+      <div class="malmon-card"><img src="/iloveyou/anime.gif" loading="lazy" decoding="async" class="square-img" alt="ILOVEYOU"><div class="malmon-name">ILOVEYOU<a class="video-btn" href="https://www.youtube.com/watch?v=qx2tICRZj14" target="_blank" rel="noopener" data-video="qx2tICRZj14" data-title="The ILOVEYOU Malmons" aria-haspopup="dialog" aria-label="Watch the ILOVEYOU Malmons video" title="Watch the ILOVEYOU Malmons video"><i class="fab fa-youtube" aria-hidden="true"></i></a></div><div class="lenaean"><span class="lenaean-name">Winwormia Infector Loveletterius (Global 2000)</span></div></div>
       <div class="malmon-card"><img src="/sugargh0st_rat/anime.gif" loading="lazy" decoding="async" class="square-img" alt="SugarGh0st RAT"><div class="malmon-name">SugarGh0st RAT</div><div class="lenaean"><span class="lenaean-name">Wintrojania Controllor Sugargh0stius (Asia 2023)</span></div></div>
       <div class="malmon-card"><img src="/rhadamanthys/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Rhadamanthys"><div class="malmon-name">Rhadamanthys</div><div class="lenaean"><span class="lenaean-name">Wintrojania Stealor Steganium (Global 2022)</span></div></div>
-      <div class="malmon-card"><img src="/flame/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Flame"><div class="malmon-name">Flame</div><div class="lenaean"><span class="lenaean-name">Winwareia Spyor Skypium (Middle East 2012)</span></div></div>
+      <div class="malmon-card"><img src="/flame/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Flame"><div class="malmon-name">Flame<a class="video-btn" href="https://www.youtube.com/watch?v=NMaPH6YYqhM" target="_blank" rel="noopener" data-video="NMaPH6YYqhM" data-title="The Flame Malmons" aria-haspopup="dialog" aria-label="Watch the Flame Malmons video" title="Watch the Flame Malmons video"><i class="fab fa-youtube" aria-hidden="true"></i></a></div><div class="lenaean"><span class="lenaean-name">Winwareia Spyor Skypium (Middle East 2012)</span></div></div>
 
       <div class="malmon-card"><img src="/bfod/anime.gif" loading="lazy" decoding="async" class="square-img" alt="BFOD"><div class="malmon-name">BFOD</div><div class="lenaean"><span class="lenaean-name">Mulwareia Denior Edrium (Global 2024)</span></div></div>
       <div class="malmon-card"><img src="/olympic_destroyer/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Olympic Destroyer"><div class="malmon-name">Olympic Destroyer</div><div class="lenaean"><span class="lenaean-name">Winwormia Wipor Olympicium (Korea 2018)</span></div></div>
       <div class="malmon-card"><img src="/sick_anubis/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Sick Anubis"><div class="malmon-name">Sick Anubis</div><div class="lenaean"><span class="lenaean-name">Andtrojania Stealor Bankium (Global 2017)</span></div></div>
       <div class="malmon-card"><img src="/whitesnake/anime.gif" loading="lazy" decoding="async" class="square-img" alt="WhiteSnake"><div class="malmon-name">WhiteSnake</div><div class="lenaean"><span class="lenaean-name">Wintrojania Stealor Telegranium (Global 2022)</span></div></div>
-      <div class="malmon-card"><img src="/trickbot/anime.gif" loading="lazy" decoding="async" class="square-img" alt="TrickBot"><div class="malmon-name">TrickBot</div><div class="lenaean"><span class="lenaean-name">Wintrojania Stealor Botnetium (Global 2016)</span></div></div>
+      <div class="malmon-card"><img src="/trickbot/anime.gif" loading="lazy" decoding="async" class="square-img" alt="TrickBot"><div class="malmon-name">TrickBot<a class="video-btn" href="https://www.youtube.com/watch?v=rNg4iB57xKY" target="_blank" rel="noopener" data-video="rNg4iB57xKY" data-title="The TrickBot Malmons" aria-haspopup="dialog" aria-label="Watch the TrickBot Malmons video" title="Watch the TrickBot Malmons video"><i class="fab fa-youtube" aria-hidden="true"></i></a></div><div class="lenaean"><span class="lenaean-name">Wintrojania Stealor Botnetium (Global 2016)</span></div></div>
       <div class="malmon-card"><img src="/raccoon/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Raccoon"><div class="malmon-name">Raccoon</div><div class="lenaean"><span class="lenaean-name">Wintrojania Stealor Maasium (Global 2019)</span></div></div>
       <div class="malmon-card"><img src="/bootkitty/anime.gif" loading="lazy" decoding="async" class="square-img" alt="BootKitty"><div class="malmon-name">BootKitty</div><div class="lenaean"><span class="lenaean-name">Linwareia Controllor Uefium (Global 2024)</span></div></div>
       <div class="malmon-card"><img src="/warmcookie/anime.gif" loading="lazy" decoding="async" class="square-img" alt="WarmCookie"><div class="malmon-name">WarmCookie</div><div class="lenaean"><span class="lenaean-name">Wintrojania Loador Cookieium (Global 2024)</span></div></div>
@@ -350,7 +437,7 @@
       <div class="malmon-card"><img src="/socgholish/anime.gif" loading="lazy" decoding="async" class="square-img" alt="SocGholish"><div class="malmon-name">SocGholish</div><div class="lenaean"><span class="lenaean-name">Wintrojania Loador Fakeupdatium (Global 2018)</span></div></div>
       <div class="malmon-card"><img src="/darkpulsar/anime.gif" loading="lazy" decoding="async" class="square-img" alt="DarkPulsar"><div class="malmon-name">DarkPulsar</div><div class="lenaean"><span class="lenaean-name">Winwareia Controllor Danderspritzium (Global 2018)</span></div></div>
       <div class="malmon-card"><img src="/industroyer/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Industroyer"><div class="malmon-name">Industroyer</div><div class="lenaean"><span class="lenaean-name">Winwareia Destroyor Powergridium (Ukraine 2016)</span></div></div>
-      <div class="malmon-card"><img src="/nimda/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Nimda"><div class="malmon-name">Nimda</div><div class="lenaean"><span class="lenaean-name">Winwormia Infector Adminius (Global 2001)</span></div></div>
+      <div class="malmon-card"><img src="/nimda/anime.gif" loading="lazy" decoding="async" class="square-img" alt="Nimda"><div class="malmon-name">Nimda<a class="video-btn" href="https://www.youtube.com/watch?v=7OWtRYF6_OQ" target="_blank" rel="noopener" data-video="7OWtRYF6_OQ" data-title="The Nimda Malmons" aria-haspopup="dialog" aria-label="Watch the Nimda Malmons video" title="Watch the Nimda Malmons video"><i class="fab fa-youtube" aria-hidden="true"></i></a></div><div class="lenaean"><span class="lenaean-name">Winwormia Infector Adminius (Global 2001)</span></div></div>
     </div>
 
     <h2 class="gen-title">Generation 2 Malmons</h2>
@@ -409,6 +496,48 @@
   </div>
 
 
+
+  <dialog class="video-dialog" id="video-dialog" aria-labelledby="video-dialog-title">
+    <div class="video-dialog-bar">
+      <span id="video-dialog-title"></span>
+      <button type="button" class="video-dialog-close" aria-label="Close video">&times;</button>
+    </div>
+    <div class="video-frame"></div>
+  </dialog>
+
+  <script>
+    (function () {
+      var dialog = document.getElementById('video-dialog');
+      if (!dialog || typeof dialog.showModal !== 'function') return; // old browsers: links open YouTube instead
+      var frame = dialog.querySelector('.video-frame');
+      var title = document.getElementById('video-dialog-title');
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.video-btn');
+        if (!btn) return;
+        e.preventDefault();
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(btn.dataset.video) + '?autoplay=1&rel=0';
+        iframe.title = btn.dataset.title + ' video';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        frame.replaceChildren(iframe);
+        title.textContent = btn.dataset.title;
+        dialog.showModal();
+      });
+
+      // Removing the iframe is what stops the video, so do it right away on every way of closing.
+      function closeVideo() {
+        frame.replaceChildren();
+        if (dialog.open) dialog.close();
+      }
+      dialog.querySelector('.video-dialog-close').addEventListener('click', closeVideo);
+      dialog.addEventListener('click', function (e) { if (e.target === dialog) closeVideo(); }); // backdrop
+      dialog.addEventListener('cancel', function (e) { e.preventDefault(); closeVideo(); }); // Esc key
+      dialog.addEventListener('close', function () { frame.replaceChildren(); }); // any other close
+    })();
+  </script>
 
   <script type="application/ld+json">
   {
