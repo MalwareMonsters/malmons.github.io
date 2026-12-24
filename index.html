@@ -196,44 +196,26 @@
     }
 
     .ds-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px 14px;
+      display: block;
       padding: 10px 16px;
       background-color: #9bbdf9;
       color: #0c1029;
       text-align: center;
+      text-decoration: none;
       font-size: clamp(14px, 2.2vw, 17px);
       line-height: 1.4;
+      transition: background-color 0.15s ease-in-out;
     }
 
-    .ds-banner p {
-      margin: 0;
+    .ds-banner:hover,
+    .ds-banner:focus-visible {
+      background-color: #c3d7fc;
+      text-decoration: underline;
     }
 
-    .ds-banner-btn {
-      display: inline-block;
-      padding: 6px 14px;
-      background-color: #0c1029;
-      color: #fff;
-      border: 2px solid #0c1029;
-      border-radius: 6px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
-    }
-
-    .ds-banner-btn:hover,
-    .ds-banner-btn:focus-visible {
-      background-color: #fff;
-      color: #0c1029;
-    }
-
-    .ds-banner-btn:focus-visible {
+    .ds-banner:focus-visible {
       outline: 2px solid #0c1029;
-      outline-offset: 2px;
+      outline-offset: -4px;
     }
 
     .video-btn {
@@ -432,10 +414,9 @@
     <i class="fab fa-kickstarter-k" aria-hidden="true"></i>Malmons Lab is live on Kickstarter! Back the project &rarr;
   </a>
 
-  <div class="ds-banner">
-    <p>We just published &ldquo;D&infin;mScroll: What if History had Social Media?&rdquo; on the App Store and Google Play!</p>
-    <a class="ds-banner-btn" href="https://d8mscroll.world/" target="_blank" rel="noopener">Check out D&infin;mScroll &rarr;</a>
-  </div>
+  <a class="ds-banner" href="https://d8mscroll.world/" target="_blank" rel="noopener">
+    We just published &ldquo;D&infin;mScroll: What if History had Social Media?&rdquo; on the App Store and Google Play! &rarr;
+  </a>
 
   <nav class="site-nav" aria-label="Malmons sites">
     <a href="https://lab.malmons.world/" target="_blank" rel="noopener">Malmons Lab</a>
